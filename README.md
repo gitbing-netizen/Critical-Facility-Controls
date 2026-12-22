@@ -12,6 +12,7 @@ Next: reusable function block, then lead/lag staging.
 - Start/stop latch with stop and fault interlocks
 - Run-feedback timeout (5 s) with a latched fail-to-start alarm
 - Alarm reset, and a trip that removes the run command
+![Pump ladder logic](docs/pump-ladder.png)
 
 ## Planned
 - Reusable equipment function block (N units)
