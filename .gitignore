@@ -3,3 +3,4 @@
 *.precompilecache
 *.compileinfo
 *.bak
+*.bootinfo*
