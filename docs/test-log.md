@@ -9,8 +9,8 @@ in online mode, so the tester acts as the operator and the pump feedback.
 | 2 | Trip, alarm latch, lockout | Timer completes, StartPB held | FailToStart sets and holds, PumpRun drops, timer resets, start blocked | Matches | ![tripped](pump-tripped.png) |
 | 3 | Reset | StartPB held, ResetPB TRUE | FailToStart clears | Matches. With StartPB still held, the pump restarted immediately | ![reset](pump-reset.png) |
 | 4 | Latch | Release StartPB with pump running | PumpRun stays on | Matches | Observed, no screenshot |
-| 5 | Healthy start | PumpFB TRUE, pulse StartPB | PumpRun on, no alarm | (fill in) | (fill in) |
-| 6 | Stop | STOPPB TRUE while running | PumpRun drops and stays off | (fill in) | (fill in) |
+| 5 | Healthy start | PumpFB TRUE, pulse StartPB | PumpRun on, no alarm | Matches | ![Start](pump-start.png) |
+| 6 | Stop | STOPPB TRUE while running | PumpRun drops and stays off | Matches | Observed, no screenshot |
 
 ## Observations
 - Resetting with StartPB held restarts the pump at once. Real equipment
