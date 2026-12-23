@@ -23,6 +23,7 @@ Next: reusable function block, then lead/lag staging.
 ## Documentation
 - [I/O list](docs/io-list.md)
 - [Sequence of operations](docs/sequence-of-operations.md)
-
+- [Test log](docs/test-log.md)
+- 
 ## Tools
 CODESYS 3.5 SP22, IEC 61131-3 ladder logic
