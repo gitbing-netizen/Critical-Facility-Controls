@@ -27,10 +27,10 @@ latched from earlier experiments, which the first reset cleared.
 |---|---|---|---|---|---|
 | 1 | Healthy start and latch | RunFB TRUE, pulse StartReq | RunCmd on and held, no alarm | Matches. RunCmd stayed on after StartReq was released | ![](pump1-healthy-start.png) |
 | 2 | Stop | StopCmd TRUE, then FALSE | RunCmd drops, stays off | Matches | ![](pump1-stop.png) |
-| 3 | Fail to start | RunFB FALSE, pulse StartReq | RunCmd latches, after 5 s alarm sets and RunCmd drops | Matches. RunCmd dropped at the moment the alarm set | ![](pump1-failing.png) |
+| 3 | Fail to start | RunFB FALSE, pulse StartReq | RunCmd latches, after 5 s alarm sets and RunCmd drops | Matches. RunCmd dropped at the moment the alarm set | Observed, no screenshot |
 | 4 | Alarm holds, lockout | RunFB TRUE, StartReq TRUE | Alarm stays on, RunCmd stays off | Matches | ![](pump1-lockout.png) |
 | 5 | Reset | StartReq FALSE, ResetCmd TRUE, then FALSE | Alarm clears and stays cleared, pump does not restart | Matches | ![](pump1-reset.png) |
-| 6 | Start after reset | Pulse StartReq, RunFB TRUE | RunCmd on, no alarm | Matches | ![](pump1-start-after-reset.png) |
+| 6 | Start after reset | Pulse StartReq, RunFB TRUE | RunCmd on, no alarm | Matches | Observed, no screenshot) |
 | 7 | Stop wins | StopCmd TRUE and StartReq TRUE | RunCmd stays FALSE | Matches | ![](pump1-stop-wins.png) |
 
 Result: FB_Equipment matched the original single-pump behavior in every
