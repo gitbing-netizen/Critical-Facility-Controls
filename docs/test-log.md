@@ -30,7 +30,7 @@ latched from earlier experiments, which the first reset cleared.
 | 3 | Fail to start | RunFB FALSE, pulse StartReq | RunCmd latches, after 5 s alarm sets and RunCmd drops | Matches. RunCmd dropped at the moment the alarm set | Observed, no screenshot |
 | 4 | Alarm holds, lockout | RunFB TRUE, StartReq TRUE | Alarm stays on, RunCmd stays off | Matches | ![](pump1-lockout.png) |
 | 5 | Reset | StartReq FALSE, ResetCmd TRUE, then FALSE | Alarm clears and stays cleared, pump does not restart | Matches | ![](pump1-reset.png) |
-| 6 | Start after reset | Pulse StartReq, RunFB TRUE | RunCmd on, no alarm | Matches | Observed, no screenshot) |
+| 6 | Start after reset | Pulse StartReq, RunFB TRUE | RunCmd on, no alarm | Matches | Observed, no screenshot |
 | 7 | Stop wins | StopCmd TRUE and StartReq TRUE | RunCmd stays FALSE | Matches | ![](pump1-stop-wins.png) |
 
 Result: FB_Equipment matched the original single-pump behavior in every
