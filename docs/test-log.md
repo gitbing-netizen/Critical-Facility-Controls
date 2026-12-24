@@ -15,3 +15,33 @@ in online mode, so the tester acts as the operator and the pump feedback.
 ## Observations
 - Resetting with StartPB held restarts the pump at once. Real equipment
   usually needs a fresh start command after a reset. Possible future change.
+
+## FB_Equipment (reusable block), instance Pump1
+
+The same scenarios as the single-pump tests, re-run on the function block
+to confirm it behaves identically. Inputs were set by hand on the instance
+pins in CODESYS simulation mode. The test started with an alarm left
+latched from earlier experiments, which the first reset cleared.
+
+| # | Scenario | Set | Expected | Actual | Evidence |
+|---|---|---|---|---|---|
+| 1 | Healthy start and latch | RunFB TRUE, pulse StartReq | RunCmd on and held, no alarm | Matches. RunCmd stayed on after StartReq was released | ![](pump1-healthy-start.png) |
+| 2 | Stop | StopCmd TRUE, then FALSE | RunCmd drops, stays off | Matches | ![](pump1-stop.png) |
+| 3 | Fail to start | RunFB FALSE, pulse StartReq | RunCmd latches, after 5 s alarm sets and RunCmd drops | Matches. RunCmd dropped at the moment the alarm set | ![](pump1-failing.png) |
+| 4 | Alarm holds, lockout | RunFB TRUE, StartReq TRUE | Alarm stays on, RunCmd stays off | Matches | ![](pump1-lockout.png) |
+| 5 | Reset | StartReq FALSE, ResetCmd TRUE, then FALSE | Alarm clears and stays cleared, pump does not restart | Matches | ![](pump1-reset.png) |
+| 6 | Start after reset | Pulse StartReq, RunFB TRUE | RunCmd on, no alarm | Matches | ![](pump1-start-after-reset.png) |
+| 7 | Stop wins | StopCmd TRUE and StartReq TRUE | RunCmd stays FALSE | Matches | ![](pump1-stop-wins.png) |
+
+Result: FB_Equipment matched the original single-pump behavior in every
+scenario run.
+
+### Notes
+- The block's output pins showed no value at first. After updating the
+  box for the renamed output (PumpCmd to RunCmd), the values displayed.
+- RunFB was set by hand, so it stayed TRUE after the pump stopped. Real
+  feedback would drop.
+- The timer is internal to the block, so its elapsed time isn't visible
+  from PLC_PRG. The 5 s trip was confirmed by observing when the alarm set.
+- PLC_PRG still contains the original single-pump logic. Pump1 was tested
+  through its own pins, separate from it.
