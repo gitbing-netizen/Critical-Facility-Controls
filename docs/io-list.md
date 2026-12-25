@@ -1,26 +1,50 @@
-# Sequence of Operations: Pump Start/Stop
+# I/O List
 
-## Start
-When StartPB is pressed, STOPPB is not active, and FailToStart is not
-active, PumpRun turns on and latches.
+All signals are simulated. Inputs are set by hand in CODESYS simulation
+mode. In a real installation, the source column shows where each signal
+would come from.
 
-## Stop
-When STOPPB is active, PumpRun turns off and stays off until the next
-valid start.
+## FB_Equipment (one instance per unit: Pump1, Pump2, Pump3)
 
-## Fail-to-start detection
-While PumpRun is on and PumpFB is not true, timer tFail counts. If PumpFB
-does not become true within 5 seconds, FailToStart is set.
+| Tag | Direction | Type | Description | Real-world source or destination |
+|---|---|---|---|---|
+| StartReq | Input | BOOL | Request to start | Driven by FB_Staging (ReqN) |
+| StopCmd | Input | BOOL | Stop, overrides start | Operator stop, interlocks |
+| RunFB | Input | BOOL | Run feedback | Starter auxiliary contact, flow switch, or VFD status |
+| ResetCmd | Input | BOOL | Clears the latched alarm | Operator reset |
+| RunCmd | Output | BOOL | Run command (latched) | Motor starter or VFD run command |
+| StartFailAlm | Output | BOOL | Latched fail-to-start alarm | BMS/SCADA alarm list |
+| tStartFail | Internal | TON | 5 s run-feedback timeout | n/a |
 
-## Trip
-When FailToStart is set, PumpRun is removed and the pump cannot be
-restarted. The timer resets because PumpRun is off.
+## FB_Staging (instance: Staging)
 
-## Alarm latch and reset
-FailToStart stays on after the timer resets. It clears only when ResetPB
-is pressed. The pump may be restarted after the reset.
+| Tag | Direction | Type | Description |
+|---|---|---|---|
+| Demand | Input | BOOL | Cooling is needed, so a unit should run |
+| Alm1, Alm2, Alm3 | Input | BOOL | Each unit's StartFailAlm |
+| Req1, Req2, Req3 | Output | BOOL | Start request to each unit |
+| LeadUnit | Output | INT | Current lead unit (0 = none available) |
+| AllFaulted | Output | BOOL | Every unit is alarmed |
+| Lead | Internal | INT | Working copy of the lead selection |
 
-## Known limitations (planned next)
-- No Hand/Off/Auto mode
-- No standby pump takeover
-- No alarm timestamp or priority
+## PLC_PRG top-level signals
+
+| Tag | Type | Description |
+|---|---|---|
+| Demand | BOOL | Manual demand switch feeding Staging |
+| Pump1, Pump2, Pump3 | FB_Equipment | Equipment instances |
+| Staging | FB_Staging | Staging instance |
+
+## Original single-pump logic (still in PLC_PRG)
+
+Kept as the baseline that FB_Equipment was tested against.
+
+| Tag | Direction | Type | Description |
+|---|---|---|---|
+| StartPB | Input | BOOL | Start button |
+| STOPPB | Input | BOOL | Stop button (normally closed logic) |
+| PumpFB | Input | BOOL | Pump run feedback |
+| ResetPB | Input | BOOL | Alarm reset |
+| PumpRun | Output | BOOL | Pump run command |
+| FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
+| tFail | Internal | TON | 5 s feedback timeout |
