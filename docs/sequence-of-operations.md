@@ -37,9 +37,18 @@ active becomes the lead, and LeadUnit shows its number.
 While Demand is TRUE, a start request is issued to the lead only. With
 Demand FALSE, no requests are issued.
 
+### Stop path
+Every unit that is not being requested receives a stop command (StopN is
+the inverse of ReqN). Stop overrides start inside FB_Equipment, so a unit
+that was running as lead is shut down when:
+- the lead returns to a lower-numbered unit after a reset, or
+- Demand is removed.
+Only the requested unit runs.
+
 ### Handover
 If the lead's StartFailAlm sets, staging stops requesting it and
-requests the next unit without an alarm.
+requests the next unit without an alarm. The failed unit receives a stop
+command.
 
 ### All units faulted
 If every unit is alarmed, LeadUnit is 0, no requests are issued, and
@@ -50,10 +59,11 @@ When a unit's alarm is reset, it rejoins the lineup. Unit 1 is preferred
 whenever it is healthy.
 
 ## Known limitations
-- Staging does not send stop commands, so a unit that is running stays
-  latched on after the lead changes. Two units can run at once after a
-  reset. Planned fix: drive each unit's StopCmd from a negated ReqN.
 - Fixed unit priority, with no lead rotation.
-- Staging responds to alarms only, not to a unit failing after it has
+- Staging responds to alarms only. It does not detect a unit that loses
+  feedback after it has started running.
+- Only one unit runs at a time. There is no second-stage start for high
+  demand.
+- No Hand/Off/Auto mode, alarm timestamps, or priorities.
   started running.
 - No Hand/Off/Auto mode, alarm timestamps, or priorities.
