@@ -1,19 +1,19 @@
 # I/O List
 
 All signals are simulated. Inputs are set by hand in CODESYS simulation
-mode. In a real installation, the source column shows where each signal
-would come from.
+mode. In a real installation, the last column shows where each signal
+would come from or go to.
 
 ## FB_Equipment (one instance per unit: Pump1, Pump2, Pump3)
 
 | Tag | Direction | Type | Description | Real-world source or destination |
 |---|---|---|---|---|
 | StartReq | Input | BOOL | Request to start | Driven by FB_Staging (ReqN) |
-| StopCmd | Input | BOOL | Stop, overrides start | Operator stop, interlocks |
+| StopCmd | Input | BOOL | Stop, overrides start | Driven by FB_Staging (StopN), operator stop, interlocks |
 | RunFB | Input | BOOL | Run feedback | Starter auxiliary contact, flow switch, or VFD status |
 | ResetCmd | Input | BOOL | Clears the latched alarm | Operator reset |
 | RunCmd | Output | BOOL | Run command (latched) | Motor starter or VFD run command |
-| StartFailAlm | Output | BOOL | Latched fail-to-start alarm | BMS/SCADA alarm list |
+| StartFailAlm | Output | BOOL | Latched fail-to-start alarm | BMS/SCADA alarm list, and FB_Staging (AlmN) |
 | tStartFail | Internal | TON | 5 s run-feedback timeout | n/a |
 
 ## FB_Staging (instance: Staging)
@@ -23,17 +23,25 @@ would come from.
 | Demand | Input | BOOL | Cooling is needed, so a unit should run |
 | Alm1, Alm2, Alm3 | Input | BOOL | Each unit's StartFailAlm |
 | Req1, Req2, Req3 | Output | BOOL | Start request to each unit |
+| Stop1, Stop2, Stop3 | Output | BOOL | Stop command to each unit (inverse of ReqN) |
 | LeadUnit | Output | INT | Current lead unit (0 = none available) |
 | AllFaulted | Output | BOOL | Every unit is alarmed |
 | Lead | Internal | INT | Working copy of the lead selection |
 
-## PLC_PRG top-level signals
+## PLC_PRG top-level signals and wiring
 
 | Tag | Type | Description |
 |---|---|---|
 | Demand | BOOL | Manual demand switch feeding Staging |
 | Pump1, Pump2, Pump3 | FB_Equipment | Equipment instances |
 | Staging | FB_Staging | Staging instance |
+
+| Connection | Signal |
+|---|---|
+| Staging.AlmN | PumpN.StartFailAlm |
+| PumpN.StartReq | Staging.ReqN |
+| PumpN.StopCmd | Staging.StopN |
+| PumpN.RunFB, PumpN.ResetCmd | Set by hand in simulation |
 
 ## Original single-pump logic (still in PLC_PRG)
 
@@ -46,5 +54,7 @@ Kept as the baseline that FB_Equipment was tested against.
 | PumpFB | Input | BOOL | Pump run feedback |
 | ResetPB | Input | BOOL | Alarm reset |
 | PumpRun | Output | BOOL | Pump run command |
+| FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
+| tFail | Internal | TON | 5 s feedback timeout |
 | FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
 | tFail | Internal | TON | 5 s feedback timeout |
