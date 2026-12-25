@@ -12,7 +12,7 @@ Complete: single-pump block and reusable FB_Equipment, tested in simulation. Nex
 - Alarm reset, and a trip that removes the run command
 ![Pump ladder logic](docs/pump-ladder.png)
 - Reusable equipment function block (FB_Equipment), tested on instance Pump1
-  
+- FB_Equipment tested on three independent instances
 ## Planned
 
 - Lead/lag staging with standby takeover
