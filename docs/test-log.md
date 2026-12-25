@@ -59,7 +59,13 @@ StartReq on each pump comes from staging.
 | 4 | Recovery | Pump1 RunFB TRUE, pulse ResetCmd | Alarm clears, AllFaulted FALSE, LeadUnit 1, Pump1 starts | Matches | ![](staging-recovery.png) |
 | 5 | Lead returns while another unit still runs | Pump1 tripped, Pump2 took over, then Pump1 reset with RunFB TRUE | Only the requested unit (Pump1) runs | **Does not match.** LeadUnit returned to 1 and Pump1 started, but Pump2 stayed latched on, so two units ran | ![](two-pumps-on.png) |
 | 6 | Same as 5, with stop path | Pump1 tripped, Pump2 took over, then Pump1 reset with RunFB TRUE | Only Pump1 runs | Matches. Lead returned to Pump1 and Pump2 was stopped, so only one unit ran | ![](staging-handover-stop-path.png) | 
+| 7 | Demand removed | Demand FALSE with Pump1 running | All requests FALSE, all stops TRUE, every unit stops | Matches after fix (see Finding) | ![](staging-demand-off.png) |
 
+### Finding
+Demand-off test showed the lead unit still running with Stop1 FALSE.
+Cause: the stop assignments were inside the IF Demand block, so they did
+not run when demand was removed. Fix: moved them outside the block.
+Retest: all units stopped.
 
 ### Notes
 - The block's output pins showed no value at first. After updating the
