@@ -44,6 +44,26 @@ scenario run.
 
 Result: each instance keeps its own timer and alarm state.
 
+## Lead/lag staging (FB_Staging)
+
+FB_Staging reads each pump's StartFailAlm and drives each pump's StartReq.
+Unit 1 is preferred. If the lead alarms, the next healthy unit becomes lead.
+Pump inputs (RunFB, ResetCmd) and Demand were set by hand in simulation.
+StartReq on each pump comes from staging.
+
+| # | Scenario | Set | Expected | Actual | Evidence |
+|---|---|---|---|---|---|
+| 1 | Takeover | Demand TRUE, Pump1 RunFB FALSE until it trips | Pump1 alarms, LeadUnit moves to 2, Pump2 starts | Matches | ![](staging-takeover.png) |
+| 2 | Second handover | Pump2 RunFB FALSE until it trips | LeadUnit moves to 3, Pump3 starts | Matches | ![](staging-second-handover.png) |
+| 3 | All faulted | Pump3 RunFB FALSE until it trips | LeadUnit 0, all requests FALSE, AllFaulted TRUE | Matches | ![](staging-all-faulted.png) |
+| 4 | Recovery | Pump1 RunFB TRUE, pulse ResetCmd | Alarm clears, AllFaulted FALSE, LeadUnit 1, Pump1 starts | Matches | ![](staging-recovery.png) |
+| 5 | Lead returns while another unit still runs | Reset Pump1 while Pump2 is latched on | (fill in after running) | (fill in) | |
+
+### Known limitation
+Staging does not yet stop units that are no longer requested, so a running
+unit stays latched on when the lead changes. Planned fix: drive each pump's
+StopCmd from a negated Staging.ReqN.
+
 ### Notes
 - The block's output pins showed no value at first. After updating the
   box for the renamed output (PumpCmd to RunCmd), the values displayed.
