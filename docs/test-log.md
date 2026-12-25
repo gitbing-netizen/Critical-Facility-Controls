@@ -36,6 +36,14 @@ latched from earlier experiments, which the first reset cleared.
 Result: FB_Equipment matched the original single-pump behavior in every
 scenario run.
 
+## Three instances (Pump1, Pump2, Pump3)
+
+| Scenario | Set | Expected | Actual | Evidence |
+|---|---|---|---|---|
+| Fault isolation | Pump1 and Pump3 running with RunFB TRUE. Pump2 with RunFB FALSE and alarm latched | Pump2 alarm and lockout do not affect Pump1 or Pump3 | Matches. Pump1 and Pump3 kept RunCmd TRUE with no alarm | ![](three-pumps-isolation.png) |
+
+Result: each instance keeps its own timer and alarm state.
+
 ### Notes
 - The block's output pins showed no value at first. After updating the
   box for the renamed output (PumpCmd to RunCmd), the values displayed.
