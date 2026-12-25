@@ -60,8 +60,6 @@ StartReq on each pump comes from staging.
 | 5 | Lead returns while another unit still runs | Pump1 tripped, Pump2 took over, then Pump1 reset with RunFB TRUE | Only the requested unit (Pump1) runs | **Does not match.** LeadUnit returned to 1 and Pump1 started, but Pump2 stayed latched on, so two units ran | ![](two-pumps-on.png) |
 | 6 | Same as 5, with stop path | Pump1 tripped, Pump2 took over, then Pump1 reset with RunFB TRUE | Only Pump1 runs | Matches. Lead returned to Pump1 and Pump2 was stopped, so only one unit ran | ![](staging-handover-stop-path.png) | 
 
-### Known limitation
-Confirmed by test 5. Staging has no stop output, so Pump2 stays on after the lead returns to Pump1.
 
 ### Notes
 - The block's output pins showed no value at first. After updating the
