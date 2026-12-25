@@ -57,7 +57,7 @@ StartReq on each pump comes from staging.
 | 2 | Second handover | Pump2 RunFB FALSE until it trips | LeadUnit moves to 3, Pump3 starts | Matches | ![](staging-second-handover.png) |
 | 3 | All faulted | Pump3 RunFB FALSE until it trips | LeadUnit 0, all requests FALSE, AllFaulted TRUE | Matches | ![](staging-all-faulted.png) |
 | 4 | Recovery | Pump1 RunFB TRUE, pulse ResetCmd | Alarm clears, AllFaulted FALSE, LeadUnit 1, Pump1 starts | Matches | ![](staging-recovery.png) |
-| 5 | Lead returns while another unit still runs | Reset Pump1 while Pump2 is latched on | (fill in after running) | ![](two-pumps-on.png) | |
+| 5 | Lead returns while another unit still runs | Pump1 tripped, Pump2 took over, then Pump1 reset with RunFB TRUE | Only the requested unit (Pump1) runs | **Does not match.** LeadUnit returned to 1 and Pump1 started, but Pump2 stayed latched on, so two units ran | ![](two-pumps-on.png) |
 
 ### Known limitation
 Staging does not yet stop units that are no longer requested, so a running
