@@ -22,17 +22,26 @@ would come from or go to.
 |---|---|---|---|
 | Demand | Input | BOOL | Cooling is needed, so a unit should run |
 | Alm1, Alm2, Alm3 | Input | BOOL | Each unit's StartFailAlm |
+| RotateNow | Input | BOOL | Rising edge steps the lead to the next healthy unit |
+| RotateTime | Input | TIME | Timed rotation interval (T#0s disables) |
 | Req1, Req2, Req3 | Output | BOOL | Start request to each unit |
 | Stop1, Stop2, Stop3 | Output | BOOL | Stop command to each unit (inverse of ReqN) |
 | LeadUnit | Output | INT | Current lead unit (0 = none available) |
 | AllFaulted | Output | BOOL | Every unit is alarmed |
-| Lead | Internal | INT | Working copy of the lead selection |
+| Lead | Internal | INT | Current lead selection |
+| Preferred | Internal | INT | Unit where the lead search starts |
+| Alm | Internal | ARRAY[1..3] OF BOOL | Alarm inputs as an array for the search loop |
+| i, idx | Internal | INT | Loop counter and wrapped unit index |
+| rtRotate | Internal | R_TRIG | Rising-edge detector for RotateNow |
+| tRotate | Internal | TON | Timed rotation interval |
 
 ## PLC_PRG top-level signals and wiring
 
 | Tag | Type | Description |
 |---|---|---|
 | Demand | BOOL | Manual demand switch feeding Staging |
+| RotateNow | BOOL | Manual rotate trigger |
+| RotateTime | TIME | Rotation interval, set online |
 | Pump1, Pump2, Pump3 | FB_Equipment | Equipment instances |
 | Staging | FB_Staging | Staging instance |
 
