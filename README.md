@@ -6,8 +6,8 @@ ladder logic and structured text with CODESYS 3.5 SP22.
 ## Status
 In progress. Complete: a reusable equipment block (FB_Equipment) with a
 latched fail-to-start alarm, and lead/lag staging (FB_Staging) across three
-units with automatic handover and a stop path, tested in simulation.
-Next: lead rotation, then a room-temperature plant model with PID control.
+units with automatic handover, a stop path, and lead rotation, tested in
+simulation. Next: a room-temperature plant model with PID control.
 
 ## What's built
 - **FB_Equipment**: start/stop latch with stop and fault interlocks,
@@ -18,19 +18,20 @@ Next: lead rotation, then a room-temperature plant model with PID control.
 - **FB_Staging**: picks the lead unit, hands over to the next healthy
   unit when the lead alarms, stops units that are not requested, and
   reports when all units are faulted
+- **Lead rotation**: manual and timed, skipping alarmed units
 
 ![Pump start/stop ladder logic](docs/pump-ladder.png)
 
 ## Known limitations
-- Fixed unit priority (no lead rotation)
-- Staging reacts to start-failure alarms only
+- Changeover is instantaneous (no start-then-stop handover)
 - One unit runs at a time
+- Staging reacts to start-failure alarms only
 - Feedback and demand are set by hand in simulation
 
 ## Planned
-- Lead rotation to share runtime
 - Room-temperature plant model and PID control
 - HMI and fault injection, then power transfer sequencing
+- Plant model in Python, linked over Modbus TCP
 
 ## Documentation
 - [I/O list](docs/io-list.md)
