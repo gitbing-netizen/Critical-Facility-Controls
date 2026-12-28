@@ -70,6 +70,17 @@ Test 5 shows the missing stop path that test 6 confirms was added.
 | 7 | Demand drop restarts interval | Drop Demand, restore it | Interval restarts from zero | Matches. The lead did not step until a full 30 s of run time had passed | Observed, no screenshot |
 | 8 | Regression with rotation off | RotateTime T#0s, rerun takeover, handover, all faulted, recovery, stop path, demand off | Earlier staging results unchanged | Matches | ![](staging-regression-handover.png) |
 
+## Room model validation (open loop)
+
+ITLoad 30 kW, one unit running, set speed by hand.
+
+| Cooling speed | Cooling | Expected | Observed |
+|---|---|---|---|
+| 0% | 0 kW | Rises about 0.1 °C/s | Matches |
+| 60% | 30 kW | Holds | Matches. Held at 24.2 (0.2 °C gained during the 2 s feedback delay) |
+| 100% | 50 kW | Falls about 0.067 °C/s | Matches |
+| Demand FALSE | 0 kW | Rises, as no unit runs | Matches |
+
 ## Notes
 - The unconnected output pins on a block show no value in online view,
   so outputs were read through connected variables or the variable table.
