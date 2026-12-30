@@ -38,6 +38,7 @@ LeadUnit is 0.
 ### Start requests
 While Demand is TRUE, a start request is issued to the lead only. With
 Demand FALSE, no requests are issued.
+In the simulation, Demand is combined with RunTest, so cooling is requested only while a test is running.
 
 ### Stop path
 Every unit that is not being requested receives a stop command (StopN is
