@@ -89,3 +89,18 @@ ITLoad 30 kW, one unit running, set speed by hand.
 - Rotation changeover is instantaneous in simulation.
 - PLC_PRG still contains the original single-pump logic. Pump1 was tested
   through its own pins, separate from it.
+## Room model validation (open loop)
+
+IT load 30 kW, one unit running, speed set by hand.
+
+| Cooling speed | Cooling | Expected | Observed |
+|---|---|---|---|
+| 0% | 0 kW | Rises about 0.1 °C/s at TimeScale 1 | Matches |
+| 60% | 30 kW | Holds | Matches. Held at 24.2, which is 0.2 °C gained during the 2 s feedback delay at startup |
+| 100% | 50 kW | Falls about 0.067 °C/s | Matches |
+| Demand FALSE | 0 kW | Rises, since no unit runs | Matches |
+| Floor | n/a | Does not fall below 18 °C | Matches, minimum seen was 18 |
+
+## Temperature control tests
+Startup, load-step, and equipment-failure runs, with settings and
+readings, are in the [tuning log](tuning-log.md).
