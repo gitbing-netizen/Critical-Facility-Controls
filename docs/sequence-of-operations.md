@@ -109,6 +109,4 @@ loop continues with the new unit.
   incoming unit, wait for its feedback, then stop the outgoing one.
 - Only one unit runs at a time. There is no second-stage start for high
   demand.
-- Staging responds to start-failure alarms only. It does not detect a
-  unit that loses feedback after it has started running.
 - No Hand/Off/Auto mode, alarm timestamps, or priorities.
