@@ -73,6 +73,36 @@ Each step advances from the current lead to the next unit in order and
 skips any unit with an active alarm. If only one unit is healthy, the
 lead does not change. A RotateTime of zero disables timed rotation.
 
+## Room model (FB_RoomModel)
+
+### Cooling and feedback
+A unit's run feedback arrives 2 s after its run command, and never if the
+unit's failure switch is set. Only units with feedback provide cooling:
+unit capacity times the controller output, summed over the running units.
+
+### Temperature
+Each scan, the room temperature changes by (IT load minus cooling) divided
+by thermal mass, times the scan time and TimeScale. It cannot fall below
+18 °C, the supply air temperature.
+
+### Test hold
+While RunTest is FALSE, the room holds its temperature, and cooling is not
+requested. Writing RunTest TRUE releases the room and requests cooling in
+the same scan, so every test starts from the same condition.
+
+## Temperature control
+
+A PI controller (PID_FIXCYCLE, KP 40, TN 60 s, no derivative) compares the
+room temperature to the 24 °C setpoint. Its inputs are swapped, so the
+output rises as the room warms. The output is limited to 0 to 100% and
+becomes the cooling speed for the running unit. At a 30 kW load, it settles
+near 60%. At 40 kW, it settles near 80%.
+
+## Equipment failure
+A running unit that loses feedback trips after 5 s. Staging stops
+requesting it and requests the next healthy unit, and the temperature
+loop continues with the new unit.
+
 ## Known limitations
 - Changeover is instantaneous. The outgoing unit is stopped in the same
   scan the incoming unit is started. A real plant would start the
