@@ -65,5 +65,45 @@ Kept as the baseline that FB_Equipment was tested against.
 | PumpRun | Output | BOOL | Pump run command |
 | FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
 | tFail | Internal | TON | 5 s feedback timeout |
+
+## FB_RoomModel (instance: ROOM)
+
+| Tag | Direction | Type | Description |
+|---|---|---|---|
+| ITLoad_kW | Input | REAL | Heat load from the IT equipment |
+| CoolingSpeed | Input | REAL | Controller output, 0 to 100% |
+| RunCmd1, RunCmd2, RunCmd3 | Input | BOOL | Run commands from the units |
+| Fail1, Fail2, Fail3 | Input | BOOL | Fault injection: unit never confirms running |
+| Hold | Input | BOOL | Freezes the room while TRUE |
+| RoomTemp | Output | REAL | Room temperature, °C (starts at 24.0) |
+| Cooling_kW | Output | REAL | Total cooling delivered |
+| RunFB1, RunFB2, RunFB3 | Output | BOOL | Simulated run feedback |
+
+Constants: unit capacity 50 kW, thermal mass 300 kJ/°C, scan time 0.02 s,
+TimeScale 5.0, floor 18 °C.
+
+## Temperature control (PID_FIXCYCLE, instance: Pid)
+
+| Pin | Value |
+|---|---|
+| ACTUAL | SetPoint (24.0), swapped for cooling action |
+| SET_POINT | ROOM.RoomTemp |
+| KP, TN, TV | 40.0, 60.0, 0.0 |
+| Y_MIN, Y_MAX | 0.0, 100.0 |
+| Y_OFFSET, Y_MANUAL | 0.0, 0.0 |
+| CYCLE | 0.02 |
+| Y | CoolSpeed |
+
+## Additional PLC_PRG signals
+
+| Tag | Type | Description |
+|---|---|---|
+| RunTest | BOOL | Starts a test: releases the room and requests cooling |
+| Demand | BOOL (default TRUE) | Cooling enabled, ANDed with RunTest |
+| ITLoad | REAL (default 30.0) | IT load in kW |
+| SetPoint | REAL (24.0) | Temperature setpoint |
+| CoolSpeed | REAL | Cooling speed from the PID |
+| Temp | REAL | Copy of the room temperature for tracing |
+| PidManual, PidReset | BOOL | PID manual mode and reset |
 | FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
 | tFail | Internal | TON | 5 s feedback timeout |
