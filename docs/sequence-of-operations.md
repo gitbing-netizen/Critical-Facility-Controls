@@ -110,3 +110,4 @@ loop continues with the new unit.
 - Only one unit runs at a time. There is no second-stage start for high
   demand.
 - No Hand/Off/Auto mode, alarm timestamps, or priorities.
+- No high-temperature alarm yet. The room has no heat loss or sensor noise.
