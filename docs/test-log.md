@@ -117,4 +117,4 @@ TN 60, TimeScale 5.0). Limits 25.5 and 27.0 °C, delay 3 s.
 | 3 | Latching | Both stay on after the temperature falls | Matches | same |
 | 4 | Reset | Both clear on AlarmReset with the room below 25.5 | Matches (reset at about 25 °C) | same |
 | 5 | Reset above a limit | Alarm clears while reset is held, and sets again on release while the condition persists | Matches. Cleared with reset TRUE, returned immediately when reset went FALSE | observed, no screenshot |
-| 6 | No false alarm | A 30 to 40 kW load step trips neither alarm | (fill in only if run) | |
+| 6 | No false alarm on load step | 30 to 40 kW step on a settled loop trips neither alarm | Matches. Neither WarnAlm nor HighAlm set | observed, no screenshot |
