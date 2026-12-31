@@ -21,6 +21,7 @@ Tuned loop (KP 40, TN 60), simulated at TimeScale 5:
   27.5 °C and recovery in about 4 minutes. The rise is set by about 7 s
   of dead time (5 s failure timeout plus 2 s feedback delay), not by the
   tuning
+- With the lead unit failing, both alarms set and latched, and cleared on reset
 
 ![Startup, load step](docs/tuning-load-step.png)
 ![Lead unit failure and standby takeover](docs/tuning-fault.png)
@@ -37,6 +38,7 @@ Tuned loop (KP 40, TN 60), simulated at TimeScale 5:
 - **FB_RoomModel**: room heat balance, with cooling provided only by units
   that report running, a simulated feedback delay, and fault injection
 - **PI temperature control** using PID_FIXCYCLE, output limited to 0 to 100%
+- Two-level latched high-temperature alarm (25.5 and 27.0 °C, 3 s delay)
 
 ![Equipment block ladder logic](docs/pump-ladder.png)
 
@@ -48,11 +50,10 @@ Tuned loop (KP 40, TN 60), simulated at TimeScale 5:
 - One unit runs at a time, with no second-stage start for high demand
 - Rotation changeover is instantaneous
 - The room has no heat loss to its surroundings and no sensor noise
-- No high-temperature alarm yet
 - The effect of Y_OFFSET has not been tested
+- The high alarm is marginal at TimeScale 5, because the room is over its limit for only a few seconds
 
 ## Planned
-- High-temperature alarm, tested with the failure scenario
 - Second-stage start when the PID saturates (the N in N+1)
 - Plant model in Python, linked over Modbus TCP
 - HMI and fault-injection controls
