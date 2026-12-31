@@ -115,8 +115,9 @@ above its limit continuously for the delay (3 s, real time). A brief spike
 does not alarm.
 
 Both alarms latch. They stay on after the temperature falls and clear only
-when AlarmReset is TRUE. If the temperature is still above a limit when
-reset is applied, the alarm sets again after the delay.
+when AlarmReset is TRUE. If the temperature is still above a limit when reset is applied, the alarm
+clears while reset is held, and sets again as soon as reset is released.
+The delay timers keep running during reset, so there is no second delay.
 
 The delay is real time and the room model runs at TimeScale 5, so a 3 s
 delay is about 15 s of room time.
