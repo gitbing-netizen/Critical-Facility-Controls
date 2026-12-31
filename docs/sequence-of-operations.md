@@ -104,6 +104,23 @@ A running unit that loses feedback trips after 5 s. Staging stops
 requesting it and requests the next healthy unit, and the temperature
 loop continues with the new unit.
 
+## High-temperature alarm (FB_TempAlarm)
+
+Two alarm levels watch the room temperature:
+- **Warning:** temperature above 25.5 °C
+- **High:** temperature above 27.0 °C
+
+Each level has its own timer. The alarm sets only if the temperature stays
+above its limit continuously for the delay (3 s, real time). A brief spike
+does not alarm.
+
+Both alarms latch. They stay on after the temperature falls and clear only
+when AlarmReset is TRUE. If the temperature is still above a limit when
+reset is applied, the alarm sets again after the delay.
+
+The delay is real time and the room model runs at TimeScale 5, so a 3 s
+delay is about 15 s of room time.
+
 ## Known limitations
 - Changeover is instantaneous. The outgoing unit is stopped in the same
   scan the incoming unit is started. A real plant would start the
@@ -112,3 +129,4 @@ loop continues with the new unit.
   demand.
 - No Hand/Off/Auto mode, alarm timestamps, or priorities.
 - No high-temperature alarm yet. The room has no heat loss or sensor noise.
+
