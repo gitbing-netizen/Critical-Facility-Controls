@@ -107,3 +107,18 @@ TimeScale 5.0, floor 18 °C.
 | PidManual, PidReset | BOOL | PID manual mode and reset |
 | FailToStart | Alarm | BOOL | Latched fail-to-start alarm |
 | tFail | Internal | TON | 5 s feedback timeout |
+
+## FB_TempAlarm (instance: TempAlm)
+
+| Tag | Direction | Type | Description |
+|---|---|---|---|
+| Temp | Input | REAL | Room temperature (ROOM.RoomTemp) |
+| WarnLimit | Input | REAL | Warning limit, default 25.5 °C |
+| HighLimit | Input | REAL | High limit, default 27.0 °C |
+| Delay | Input | TIME | Time above a limit before the alarm sets, default 3 s |
+| ResetCmd | Input | BOOL | Clears both latched alarms |
+| WarnAlm | Output | BOOL | Latched warning |
+| HighAlm | Output | BOOL | Latched high alarm |
+| tWarn, tHigh | Internal | TON | Delay timers |
+
+PLC_PRG additions: AlarmReset (BOOL, manual reset), WarnAlmOut (BOOL).
